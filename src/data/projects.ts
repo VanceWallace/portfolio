@@ -60,9 +60,6 @@ export const projects: Project[] = [
     embedUrl:
       'https://agent.retellai.com/orb/agent_e6ba52434a7fba58c25e5d91ec?token=5187646f6caecc5c15fb58bd6d465fa2',
     controls: 'Click the orb and allow your microphone',
-    idea: '[What the agent does and who it is for.]',
-    build: '[How you designed the prompt, voice and conversation flow, and how you tested it.]',
-    learned: '[One or two product lessons about designing for voice.]',
   },
   {
     slug: 'candacecalc',
@@ -93,7 +90,6 @@ export const projects: Project[] = [
       'A desk calculator that prints: every result feeds out on a paper tape you can scroll back through, so the history of a calculation is right there instead of lost when you clear the display.',
     build:
       'One Expo and React Native codebase runs on iOS, Android and the web. The calculator logic is covered by Jest tests, and every push to main runs those tests and publishes the web demo you can try here, limited to 10 calculations or one minute.',
-    learned: '[One or two product lessons from taking a mobile app from prototype to the App Store.]',
   },
   {
     slug: 'build-pipeline',
@@ -112,9 +108,6 @@ export const projects: Project[] = [
       { label: 'Platform', value: 'Local dev' },
       { label: 'Year', value: '2026' },
     ],
-    idea: '[The problem this pipeline solves when directing AI-assisted builds.]',
-    build: '[How the pieces fit: specs, tests, dev server, pre-commit checks.]',
-    learned: '[What it changed about how you evaluate AI-built work.]',
   },
   {
     slug: 'map-it-out',
@@ -138,8 +131,6 @@ export const projects: Project[] = [
     controls: 'Tap an answer, then turn the card',
     idea:
       'Each place is a three-sided card: find it on the map, answer why it matters to people, then see a fact and a memory trick. Getting both right earns a sticker.',
-    build: '[How you went from the idea to a playable prototype with Claude, and how you checked it against a sixth-grade curriculum.]',
-    learned: '[One or two product lessons about designing learning games for this age group.]',
   },
   {
     slug: 'pocket-gizmos',
@@ -162,7 +153,6 @@ export const projects: Project[] = [
       'Four small, touchable toys: a Periodic Table Simulation that builds each element from its protons, neutrons and electrons; Rain Lake, a rainy-night pond with sliders for the storm and a slow-motion button; Lazy River Frog, a pixel-art swamp game where you time the tongue to catch flies; and Cat Disco, a dance floor of cats run from a turntable with lights you switch on and off.',
     build:
       "Pocket offers no repo, no code editor and no way to run tests, so every gizmo is built purely through prompting: describe the interaction in plain language, try it on the phone, and refine it with follow-up prompts until it feels right.",
-    learned: '[What building without a development environment taught you about directing AI through prompts alone.]',
   },
   {
     slug: 'remix-games',

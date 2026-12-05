@@ -35,20 +35,25 @@ const playLink = project.links.find((l) => !l.badge);
   <section class="wrap" aria-label="Demo" style="padding-bottom: 80px">
     <div class="demo">
       <div class="demo-bar">
-        <span class="accent">● Live demo</span>
+        <span class="accent">{project.embedUrl ? '● Live demo' : '● Preview'}</span>
         {project.controls && <span style="color: var(--muted)">Controls: {project.controls}</span>}
       </div>
       {project.embedUrl ? (
         <iframe class:list={["demo-frame", { tall: project.embedTall }]} src={project.embedUrl} title={`${project.title} demo`} loading="lazy" allow="fullscreen; gamepad; autoplay; microphone"></iframe>
       ) : (
         <div class="demo-stage grid-bg">
-          <span class="mono" style="font-size: 13px; color: var(--muted)">[PLAYABLE BUILD EMBEDS HERE]</span>
-          {playLink && <a class="btn btn-solid" href={playLink.href}>Play full screen ↗</a>}
+          {project.thumbnailVideo ? (
+            <video class="demo-preview" src={project.thumbnailVideo} poster={project.thumbnail} autoplay muted loop playsinline></video>
+          ) : project.thumbnail && (
+            <img class="demo-preview" src={project.thumbnail} alt={`${project.title} preview`} />
+          )}
+          {playLink && <a class="btn btn-solid demo-cta" href={playLink.href}>{playLink.label} ↗</a>}
         </div>
       )}
     </div>
   </section>
 
+  {(project.idea || project.build || project.learned) && (
   <section class="notes">
     <div class="wrap notes-inner">
       {project.idea && <div><h2>The idea</h2><p>{project.idea}</p></div>}
@@ -56,6 +61,7 @@ const playLink = project.links.find((l) => !l.badge);
       {project.learned && <div><h2>What I learned</h2><p>{project.learned}</p></div>}
     </div>
   </section>
+  )}
 
   <section class="wrap">
     <div class="link-row">
@@ -75,4 +81,7 @@ const playLink = project.links.find((l) => !l.badge);
 
 <style>
   .project-head .eyebrow::before { display: none; }
+  .demo-stage { position: relative; }
+  .demo-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .demo-cta { position: absolute; bottom: 20px; right: 20px; }
 </style>
